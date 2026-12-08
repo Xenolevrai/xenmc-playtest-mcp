@@ -1,0 +1,30 @@
+{
+  "name": "skyblock_island",
+  "description": "A player creates an island, gets money, and a visitor cannot break it",
+  "steps": [
+    { "description": "Start clean: delete Alice's island (BentoBox asks to type it twice)", "outil": "rcon", "arguments": { "command": "bsbadmin delete Alice" } },
+    { "outil": "rcon", "arguments": { "command": "bsbadmin delete Alice" } },
+    { "outil": "wait", "arguments": { "seconds": 2 } },
+    { "description": "Island type chooser", "outil": "bot_chat", "arguments": { "message": "/island create" },
+      "attentes": { "fenetre_titre": "Pick an island", "case_nom": { "slot": 10, "nom": "The Original SkyBlock" } } },
+    { "description": "Pick the classic island", "outil": "bot_click", "arguments": { "slot": 10 },
+      "attentes": { "message_contient": "Island in Overworld is constructed" } },
+    { "outil": "wait", "arguments": { "seconds": 3 } },
+    { "description": "Teleported onto it", "outil": "bot_messages", "arguments": { "limit": 5 },
+      "attentes": { "sortie_contient": "Now entering your island" } },
+    { "description": "Standing on grass, not in the void", "outil": "bot_block",
+      "attentes": { "sortie_contient": "(y-1) : grass_block" } },
+    { "description": "Money set by the console shows in /balance", "outil": "rcon", "arguments": { "command": "eco set Alice 250" } },
+    { "outil": "bot_chat", "arguments": { "message": "/balance" }, "attentes": { "message_contient": "250" } },
+    { "description": "A visitor arrives on Alice's island", "outil": "bot_connect", "arguments": { "username": "Bob" } },
+    { "outil": "rcon", "arguments": { "command": "tp Bob Alice" } },
+    { "description": "Bots are OP and OPs bypass island protection: make Bob a normal player", "outil": "rcon", "arguments": { "command": "deop Bob" } },
+    { "outil": "wait", "arguments": { "seconds": 2 } },
+    { "outil": "bot_look", "arguments": { "pitch": -1.5 } },
+    { "description": "Bob tries to break the block under him", "outil": "bot_dig" },
+    { "outil": "wait", "arguments": { "seconds": 1 } },
+    { "description": "The server put the block back", "outil": "bot_block",
+      "attentes": { "sortie_contient": "(y-1) : grass_block" } },
+    { "outil": "server_log", "arguments": { "errors_only": true }, "attentes": { "log_sans_erreur": true } }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "minigame_round",
+  "description": "Two players queue, the countdown starts, both are teleported, the round ends, back to lobby",
+  "steps": [
+    { "outil": "bot_chat", "arguments": { "message": "/sw join" }, "attentes": { "message_contient": "joined" } },
+    { "outil": "bot_connect", "arguments": { "username": "Bob" } },
+    { "outil": "bot_chat", "arguments": { "message": "/sw join" }, "attentes": { "message_contient": "joined" } },
+    { "description": "Countdown starts at 2 players", "outil": "wait", "arguments": { "seconds": 5 },
+      "attentes": { "message_contient": "starting in" } },
+    { "outil": "wait", "arguments": { "seconds": 15 } },
+    { "description": "Bob is in the arena world", "outil": "bot_state", "attentes": { "sortie_ne_contient_pas": "Position : (0" } },
+    { "description": "Bob falls out, Alice wins", "outil": "rcon", "arguments": { "command": "kill Bob" } },
+    { "outil": "wait", "arguments": { "seconds": 3 } },
+    { "outil": "bot_select", "arguments": { "username": "Alice" } },
+    { "outil": "bot_messages", "arguments": { "limit": 10 }, "attentes": { "sortie_contient": "won" } },
+    { "outil": "server_log", "arguments": { "errors_only": true }, "attentes": { "log_sans_erreur": true } }
+  ]
+}

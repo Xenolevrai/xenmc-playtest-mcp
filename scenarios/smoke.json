@@ -1,0 +1,13 @@
+{
+  "name": "smoke",
+  "description": "The server answers, a bot joins, chats and sees its inventory, no error in the logs",
+  "steps": [
+    { "description": "Server is up", "outil": "server_status", "attentes": { "sortie_contient": "Version" } },
+    { "description": "Bot state", "outil": "bot_state", "attentes": { "sortie_contient": "PV" } },
+    { "description": "A command answers", "outil": "bot_chat", "arguments": { "message": "/version" },
+      "attentes": { "message_contient": "version" } },
+    { "description": "Inventory readable", "outil": "bot_inventory" },
+    { "description": "No exception in the log", "outil": "server_log", "arguments": { "errors_only": true },
+      "attentes": { "log_sans_erreur": true } }
+  ]
+}

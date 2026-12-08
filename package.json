@@ -1,0 +1,40 @@
+{
+  "name": "xenmc-playtest-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude (or any MCP client) playtest your Minecraft server: real bots, menus, PvP, replayable scenarios, logs, Mumble and real-client screenshots.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "xenmc-playtest-mcp": "dist/index.js" },
+  "files": ["dist", "!dist/**/*.test.*", "mumble", "client", "scenarios", "examples", "xenmc.config.example.jsonc", "README.md", "README.fr.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"dist/**/*.test.js\"",
+    "check-secrets": "node scripts/check-secrets.mjs",
+    "tools-size": "node tools-size.mjs",
+    "prepublishOnly": "npm run build && npm test && npm run check-secrets"
+  },
+  "engines": { "node": ">=22" },
+  "keywords": ["minecraft", "mcp", "claude-code", "mineflayer", "testing", "spigot", "paper", "playtest", "model-context-protocol"],
+  "license": "AGPL-3.0-only",
+  "author": "Xenolevrai",
+  "repository": { "type": "git", "url": "git+https://github.com/Xenolevrai/xenmc-playtest-mcp.git" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-chat": "^1.13.0",
+    "prismarine-item": "^1.18.0",
+    "prismarine-nbt": "^2.8.0",
+    "vec3": "^0.1.10",
+    "rcon-client": "^4.2.5",
+    "zod": "^3.23.8"
+  },
+  "optionalDependencies": {
+    "canvas": "^3.2.3",
+    "prismarine-viewer": "^1.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "typescript": "^5.7.3"
+  }
+}

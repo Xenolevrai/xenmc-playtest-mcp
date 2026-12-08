@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/
+.client-cache/
+xenmc.config.json
+test-server/
+*.log

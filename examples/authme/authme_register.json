@@ -1,0 +1,13 @@
+{
+  "name": "authme_register",
+  "description": "A new player registers, logs out, comes back and logs in",
+  "steps": [
+    { "description": "Make sure the account does not exist", "outil": "rcon", "arguments": { "command": "authme unregister Newbie" } },
+    { "outil": "bot_connect", "arguments": { "username": "Newbie" }, "attentes": { "message_contient": "/register" } },
+    { "outil": "bot_chat", "arguments": { "message": "/register testpassword testpassword" },
+      "attentes": { "message_contient": "registered" } },
+    { "outil": "bot_disconnect", "arguments": { "username": "Newbie" } },
+    { "description": "Back: onJoin logs it in", "outil": "bot_connect", "arguments": { "username": "Newbie" } },
+    { "outil": "bot_messages", "arguments": { "limit": 5 }, "attentes": { "sortie_contient": "logged" } }
+  ]
+}

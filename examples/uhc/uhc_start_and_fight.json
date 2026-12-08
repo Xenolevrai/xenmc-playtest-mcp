@@ -1,0 +1,26 @@
+{
+  "name": "uhc_start_and_fight",
+  "description": "Host opens the config menu, 4 players join, the game starts, two bots fight, a death is announced",
+  "steps": [
+    { "description": "Host opens the game config", "outil": "bot_chat", "arguments": { "message": "/uhc config" },
+      "attentes": { "fenetre_titre": "Config", "case_nom": { "slot": 13, "nom": "Start" } } },
+    { "outil": "bot_close_window" },
+    { "description": "Four players join", "outil": "bot_connect", "arguments": { "username": "Alice" } },
+    { "outil": "bot_connect", "arguments": { "username": "Bob" } },
+    { "outil": "bot_connect", "arguments": { "username": "Carol" } },
+    { "outil": "bot_connect", "arguments": { "username": "Dave" } },
+    { "description": "Back to the host, start", "outil": "bot_select", "arguments": { "username": "Host" } },
+    { "outil": "bot_chat", "arguments": { "message": "/uhc start" },
+      "attentes": { "message_contient": "The game has started" } },
+    { "description": "Skip the invincibility time", "outil": "rcon", "arguments": { "command": "uhc pvp now" } },
+    { "description": "Alice and Bob face each other", "outil": "rcon", "arguments": { "command": "tp Bob Alice" } },
+    { "outil": "bot_select", "arguments": { "username": "Alice" } },
+    { "description": "Alice hits Bob and measures his knockback over 1 s", "outil": "bot_attack",
+      "arguments": { "name": "Bob", "track_ms": 1000 }, "attentes": { "sortie_contient": "Recul observé" } },
+    { "description": "Bob dies (forced), the death is announced to everyone", "outil": "rcon", "arguments": { "command": "kill Bob" } },
+    { "outil": "wait", "arguments": { "seconds": 2 } },
+    { "outil": "bot_messages", "arguments": { "limit": 10 }, "attentes": { "sortie_contient": "Bob" } },
+    { "description": "Sidebar shows 4 players left", "outil": "bot_hud", "attentes": { "sortie_contient": "4" } },
+    { "outil": "server_log", "arguments": { "errors_only": true }, "attentes": { "log_sans_erreur": true } }
+  ]
+}

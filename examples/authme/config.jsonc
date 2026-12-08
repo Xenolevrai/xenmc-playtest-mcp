@@ -1,0 +1,8 @@
+// AuthMe Reloaded: each bot logs in on join. Register the bot once (scenario authme_register) or by console.
+{
+  "bots": {
+    "defaultName": "TestBot",
+    // Sent after joining, then every second while AuthMe still asks for it (max 10 times).
+    "onJoin": { "command": "/login testpassword", "retryWhile": "/login", "tries": 10 }
+  }
+}

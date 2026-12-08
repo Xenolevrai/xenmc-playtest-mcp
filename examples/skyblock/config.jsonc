@@ -1,0 +1,6 @@
+// Skyblock on Paper 1.21 with BentoBox 3.4.1 + BSkyBlock 1.19.0 + EssentialsX 2.22 (all free; newer BentoBox needs Java 25).
+{
+  "server": { "jar": "paper-1.21.4.jar", "java": "java", "memory": "2G" },
+  "bots": { "version": "1.21.4", "defaultName": "Alice" },
+  "logIgnore": ["\\[BentoBox\\] .*(Hook|Locale)"]
+}

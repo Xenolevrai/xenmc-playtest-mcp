@@ -1,0 +1,89 @@
+// Copy to xenmc.config.json (same folder as package.json) or point XEN_TESTER_CONFIG to it.
+// Every field is optional. Relative paths start from the folder of the config file.
+// Only whole-line // comments are allowed. Never put a real secret here: use environment variables.
+{
+  // Tool groups declared to the MCP client. A disabled group costs zero tokens.
+  // core: server_status, server_log, rcon, wait | server: start/stop/restart | bots: bot_* | scenarios: scenario_*
+  // deploy: server_deploy | db: test_db | ingame: ingame_requests | mumble: mumble_* | visual: bot_view, client_*
+  "toolGroups": ["core", "server", "bots", "scenarios", "deploy"],
+
+  "server": {
+    // Folder of your LOCAL TEST server (never production).
+    "dir": "./test-server",
+    // Server jar inside that folder (Spigot, Paper, PandaSpigot, Purpur...).
+    "jar": "paper.jar",
+    // Java executable (a path if the right Java is not on PATH: Java 8 for 1.8-1.16, 17 for 1.17-1.20.4, 21 for 1.20.5+).
+    "java": "java",
+    // Max heap. Default: 3G when more than 4.5 GB are free, else 1536M. Env XEN_SERVER_MEMORY wins.
+    "memory": "2G",
+    // Extra JVM flags (e.g. a system property your plugins read in test mode) and server arguments.
+    "jvmArgs": [],
+    "args": ["nogui"],
+    // Port the bots connect to.
+    "port": 25565,
+    // Forced in server.properties at every start (server-ip=127.0.0.1 and RCON are always forced).
+    // Bots use offline accounts: the test server must run with online-mode=false.
+    "properties": { "online-mode": "false" },
+    "startTimeoutSec": 150
+  },
+
+  // RCON (used to OP the bots and run console commands). Prefer XEN_RCON_PASSWORD over writing it here.
+  "rcon": { "host": "127.0.0.1", "port": 25575 },
+
+  "bots": {
+    // Minecraft version of the bots (any version Mineflayer supports). Must match the server (or ViaVersion).
+    "version": "26.1",
+    // Default bot name (env XEN_BOT_NAME wins).
+    "defaultName": "TestBot",
+    // Wait after spawn before the first command (ms).
+    "joinWaitMs": 1000,
+    // Command sent after joining, e.g. AuthMe. Resent every second (up to `tries`) while the reply contains `retryWhile`.
+    "onJoin": { "command": "/login testpassword", "retryWhile": "Please login", "tries": 10 }
+  },
+
+  // Test database (group db): command that receives the SQL as last argument; `ensure` must print "alive".
+  // "db": { "command": ["mysql", "-uroot", "testdb", "-e"], "ensure": ["mysqladmin", "ping"] },
+
+  // Plugins compiled and copied into plugins/ by server_deploy, in dependency order.
+  "deploy": {
+    "root": "..",
+    "extraPath": [],
+    "modules": [
+      { "name": "MyPlugin", "aliases": ["my"], "dir": "my-plugin", "build": "mvn -q clean package", "jar": "target/MyPlugin-1.0.jar" }
+    ]
+  },
+
+  "scenariosDir": "scenarios",
+  "reportsDir": "reports",
+
+  // server_log errors_only: known, harmless warnings to hide (regex, case-insensitive). Stack traces are never hidden.
+  "logIgnore": ["RUNNING IN OFFLINE/INSECURE MODE", "make no attempt to authenticate usernames", "opens up the ability for hackers", "set \"online-mode\" to \"true\""],
+  // Expectation log_sans_erreur: known errors to ignore with their stack trace (regex).
+  "logCheckIgnore": [],
+
+  // Mumble group: a TEST Murmur in WSL (or Linux) on ports 64800 / ICE 6503. Never point it at a live Murmur.
+  "mumble": {
+    "wsl": "Ubuntu-24.04",
+    "python": "python3",
+    // Optional wiring of a voice plugin: its config file (relative to server.dir), reload command,
+    // the in-game command that prints the link, and a regex capturing (port, name, password).
+    "pluginConfig": "plugins/MyVoicePlugin/config.yml",
+    "reloadCommand": "myvoice reload",
+    "linkCommand": "/voice",
+    "linkRegex": "port (\\d+) name (\\S+) password (\\S+)",
+    // Keys rewritten in pluginConfig by mumble_start (one "key: value" line each, indentation kept).
+    // Placeholders: {secret} {fingerprint} {icePort} {ports}. pluginUnpatch is applied by mumble_stop (and on exit).
+    "pluginPatch": { "host": "\"127.0.0.1\"", "icePort": "{icePort}", "iceSecret": "\"{secret}\"", "ports": "\"{ports}\"" },
+    "pluginUnpatch": { "host": "\"CHANGE_ME\"", "iceSecret": "\"\"" }
+  },
+
+  // Visual group: the real vanilla client installed by the official launcher (.minecraft/versions/<version>).
+  "client": {
+    "minecraftDir": "C:/Users/you/AppData/Roaming/.minecraft",
+    "version": "1.8.9",
+    "java": "javaw",
+    "memory": "1G",
+    "width": 854,
+    "height": 480
+  }
+}

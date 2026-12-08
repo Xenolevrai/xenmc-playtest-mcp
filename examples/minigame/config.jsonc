@@ -1,0 +1,4 @@
+// Arena mini-game (e.g. a free SkyWars/Spleef plugin). Lower the minimum players to 2 in its config for tests.
+{
+  "bots": { "version": "1.21.4", "defaultName": "Alice" }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "xenmc": {
+      "command": "node",
+      "args": ["/absolute/path/to/xenmc-playtest-mcp/dist/index.js"],
+      "env": {
+        "XEN_TESTER_CONFIG": "/absolute/path/to/xenmc.config.json",
+        "XEN_RCON_PASSWORD": "a-local-test-password"
+      }
+    }
+  }
+}
